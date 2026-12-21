@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "id": "dockerkub",
+  "title": "DockerKub",
+  "version": "—",
+  "description": "Назначение проекта уточняется автором.",
+  "subtitle": "MicroKube Hybrid LAB",
+  "tags": [
+    "Python"
+  ],
+  "visibility": "public",
+  "publication": "publish_on_merge",
+  "public_private_approved": false,
+  "display_mode": "diagram",
+  "status": "Черновик — ожидает проверки",
+  "repo_url": "https://github.com/musikfed/dockerkub",
+  "screenshots": [],
+  "cover": "vitrine/generated/cover.svg",
+  "cover_type": "schematic-not-screenshot",
+  "screenshot_source": "not-available"
+}

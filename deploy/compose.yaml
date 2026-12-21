@@ -1,0 +1,36 @@
+name: dockerkub
+services:
+  control:
+    build:
+      context: ..
+      dockerfile: control/Dockerfile
+    environment:
+      STATE_DIR: /data
+      ONEC_PUBLICATION_URL: ${ONEC_PUBLICATION_URL:-}
+    volumes:
+      - control_state:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 384m
+    cpus: 0.7
+    restart: unless-stopped
+    networks: [private]
+  web:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+    ports:
+      - "127.0.0.1:8088:80"
+    mem_limit: 96m
+    cpus: 0.2
+    restart: unless-stopped
+    depends_on: [control]
+    networks: [private]
+networks:
+  private: {}
+volumes:
+  control_state: {}
+# NOTE: this is a preliminary two-container dashboard/API setup, NOT the final
+# Docker #1 kubectl+API control-plane. Limits 384+96 MiB leave headroom
+# below 512 MiB, but actual all-in deployment must be measured and tested.

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: redis-experiment
+  labels:
+    app: redis-experiment
+spec:
+  containers:
+    - name: redis
+      image: docker.io/library/redis:7-alpine
+      args: ["--save", "", "--appendonly", "no"]
+      ports:
+        - containerPort: 6379
+      resources:
+        requests:
+          memory: "32Mi"
+          cpu: "25m"
+        limits:
+          memory: "128Mi"
+          cpu: "250m"
+# EXAMPLE ONLY. Not deployed by current compose, no external exposure.

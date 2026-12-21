@@ -1,0 +1,14 @@
+.env
+**/.env
+__pycache__/
+*.pyc
+.venv/
+runtime/
+data/
+secrets/
+*.1CD
+*.dt
+*.cf
+*.cfu
+*.efd
+*.lic

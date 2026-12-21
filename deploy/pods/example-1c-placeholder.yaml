@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: one-c-placeholder
+  annotations:
+    dockerkub/status: "placeholder-only-not-deployable"
+spec:
+  containers:
+    - name: install-required
+      image: docker.io/library/busybox:1.36
+      command: ["sh", "-c", "echo 'Install licensed 1C components on host first'; sleep 3600"]
+# This is a placeholder for networking/pod lifecycle tests, NOT an actual 1C installation.
